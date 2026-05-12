@@ -1,0 +1,57 @@
+@model TouristGuide.Models.Attraction
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<a asp-controller="Cities" asp-action="Details" asp-route-id="@Model.CityId"
+   class="btn btn-outline-secondary btn-sm mb-3">
+    ← Назад к @Model.City?.Name
+</a>
+
+<div class="d-flex gap-2 mb-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm">Изменить</a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger btn-sm">Удалить</a>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        @if (!string.IsNullOrEmpty(Model.PhotoPath))
+        {
+            <img src="@Model.PhotoPath" class="attraction-photo mb-3"
+                 alt="@Model.Name"
+                 onerror="this.src='https://via.placeholder.com/600x300?text=Нет+фото'" />
+        }
+        else
+        {
+            <img src="https://via.placeholder.com/600x300?text=Нет+фото" class="attraction-photo mb-3" alt="Нет фото" />
+        }
+    </div>
+    <div class="col-md-6">
+        <h1>@Model.Name</h1>
+        <p class="text-muted">📍 @Model.City?.Name, @Model.City?.Region</p>
+        <hr />
+
+        <div class="mb-3">
+            <h5>📖 История</h5>
+            <p>@Model.History</p>
+        </div>
+
+        <div class="mb-3">
+            <h5>🕐 Часы работы</h5>
+            <p>@(string.IsNullOrEmpty(Model.WorkingHours) ? "Не указано" : Model.WorkingHours)</p>
+        </div>
+
+        <div class="mb-3">
+            <h5>🎟️ Стоимость посещения</h5>
+            @if (Model.TicketPrice.HasValue)
+            {
+                <p><strong>@Model.TicketPrice.Value.ToString("N0") руб.</strong></p>
+            }
+            else
+            {
+                <p class="text-success"><strong>Бесплатно</strong></p>
+            }
+        </div>
+    </div>
+</div>

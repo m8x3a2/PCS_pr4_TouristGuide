@@ -1,0 +1,19 @@
+# Visual Studio и временные файлы IDE
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Логи и пользовательские настройки
+*.log
+.secrets.json
+
+# Зависимости (NuGet)
+packages/
+node_modules/
+
+# Настройки публикации (если есть)
+publish/

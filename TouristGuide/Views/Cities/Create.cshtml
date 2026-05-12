@@ -1,0 +1,54 @@
+@model TouristGuide.Models.City
+
+@{
+    ViewData["Title"] = "Создать город";
+}
+
+<h1 class="mb-4">Создать город</h1>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="row g-3">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="col-md-6">
+        <label asp-for="Name" class="form-label">Название</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Region" class="form-label">Регион</label>
+        <input asp-for="Region" class="form-control" />
+        <span asp-validation-for="Region" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Population" class="form-label">Население</label>
+        <input asp-for="Population" class="form-control" type="number" min="0" />
+        <span asp-validation-for="Population" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="History" class="form-label">История</label>
+        <textarea asp-for="History" class="form-control" rows="5"></textarea>
+        <span asp-validation-for="History" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label for="photo" class="form-label">Картинка города</label>
+        <input id="photo" name="photo" class="form-control" type="file" accept="image/*" />
+    </div>
+
+    <div class="col-md-6">
+        <label for="coatOfArms" class="form-label">Герб</label>
+        <input id="coatOfArms" name="coatOfArms" class="form-control" type="file" accept="image/*" />
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-success">Создать</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Отмена</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

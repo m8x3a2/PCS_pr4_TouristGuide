@@ -1,0 +1,41 @@
+@model TouristGuide.Models.City
+
+@{
+    ViewData["Title"] = "Удалить город";
+}
+
+<h1 class="mb-4">Удалить город</h1>
+
+<div class="alert alert-danger">
+    Вы уверены, что хотите удалить город «@Model.Name»?
+    @if (Model.Attractions.Any())
+    {
+        <span> Вместе с ним будут удалены карточки достопримечательностей: @Model.Attractions.Count.</span>
+    }
+</div>
+
+<div class="row">
+    <div class="col-md-5">
+        @if (!string.IsNullOrEmpty(Model.PhotoPath))
+        {
+            <img src="@Model.PhotoPath" class="img-fluid rounded mb-3" alt="@Model.Name" />
+        }
+    </div>
+    <div class="col-md-7">
+        <dl class="row">
+            <dt class="col-sm-4">Регион</dt>
+            <dd class="col-sm-8">@Model.Region</dd>
+
+            <dt class="col-sm-4">Население</dt>
+            <dd class="col-sm-8">@Model.Population.ToString("N0")</dd>
+
+            <dt class="col-sm-4">История</dt>
+            <dd class="col-sm-8">@Model.History</dd>
+        </dl>
+
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Удалить</button>
+            <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Отмена</a>
+        </form>
+    </div>
+</div>

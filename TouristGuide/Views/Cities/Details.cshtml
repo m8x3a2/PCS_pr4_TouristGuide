@@ -1,0 +1,107 @@
+@model TouristGuide.Models.City
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<a asp-action="Index" class="btn btn-outline-secondary btn-sm mb-3">← Назад к городам</a>
+
+<div class="d-flex gap-2 mb-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm">Изменить город</a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger btn-sm">Удалить город</a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        @if (!string.IsNullOrEmpty(Model.PhotoPath))
+        {
+            <img src="@Model.PhotoPath" class="city-photo mb-3"
+                 alt="@Model.Name"
+                 onerror="this.src='https://via.placeholder.com/800x350?text=Нет+фото'" />
+        }
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    @if (!string.IsNullOrEmpty(Model.CoatOfArmsPath))
+                    {
+                        <img src="@Model.CoatOfArmsPath" class="coat-of-arms me-3"
+                             alt="Герб @Model.Name"
+                             onerror="this.style.display='none'" />
+                    }
+                    <h2 class="mb-0">@Model.Name</h2>
+                </div>
+                <p><strong>📍 Регион:</strong> @Model.Region</p>
+                <p><strong>👥 Население:</strong> @Model.Population.ToString("N0") чел.</p>
+                <hr />
+                <h6>История</h6>
+                <p class="text-muted">@Model.History</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Достопримечательности -->
+<h3 class="mb-3">🏛️ Достопримечательности</h3>
+
+<div class="mb-3">
+    <a asp-controller="Attractions"
+       asp-action="Create"
+       asp-route-cityId="@Model.Id"
+       class="btn btn-success btn-sm">
+        Добавить карточку
+    </a>
+</div>
+
+@if (!Model.Attractions.Any())
+{
+    <div class="alert alert-info">Достопримечательности пока не добавлены.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var attraction in Model.Attractions)
+        {
+            <div class="col">
+                <div class="card h-100">
+                    @if (!string.IsNullOrEmpty(attraction.PhotoPath))
+                    {
+                        <img src="@attraction.PhotoPath" class="card-img-top" alt="@attraction.Name"
+                             onerror="this.src='https://via.placeholder.com/400x200?text=Нет+фото'" />
+                    }
+                    else
+                    {
+                        <img src="https://via.placeholder.com/400x200?text=Нет+фото" class="card-img-top" alt="Нет фото" />
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@attraction.Name</h5>
+                        <p class="card-text text-muted">@attraction.Description</p>
+                    </div>
+                    <div class="card-footer">
+                        <a asp-controller="Attractions"
+                           asp-action="Details"
+                           asp-route-id="@attraction.Id"
+                           class="btn btn-success btn-sm w-100 mb-2">
+                            Подробнее →
+                        </a>
+                        <div class="d-flex gap-2">
+                            <a asp-controller="Attractions"
+                               asp-action="Edit"
+                               asp-route-id="@attraction.Id"
+                               class="btn btn-outline-primary btn-sm w-50">
+                                Изменить
+                            </a>
+                            <a asp-controller="Attractions"
+                               asp-action="Delete"
+                               asp-route-id="@attraction.Id"
+                               class="btn btn-outline-danger btn-sm w-50">
+                                Удалить
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

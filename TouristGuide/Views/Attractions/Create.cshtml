@@ -1,0 +1,63 @@
+@model TouristGuide.Models.Attraction
+
+@{
+    ViewData["Title"] = "Создать карточку";
+}
+
+<h1 class="mb-4">Создать карточку</h1>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="row g-3">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="col-md-6">
+        <label asp-for="Name" class="form-label">Название</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="CityId" class="form-label">Город</label>
+        <select asp-for="CityId" asp-items="ViewBag.CityId" class="form-select">
+            <option value="">Выберите город</option>
+        </select>
+        <span asp-validation-for="CityId" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Description" class="form-label">Краткое описание</label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="History" class="form-label">История</label>
+        <textarea asp-for="History" class="form-control" rows="5"></textarea>
+        <span asp-validation-for="History" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="WorkingHours" class="form-label">Часы работы</label>
+        <input asp-for="WorkingHours" class="form-control" />
+        <span asp-validation-for="WorkingHours" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="TicketPrice" class="form-label">Цена билета</label>
+        <input asp-for="TicketPrice" class="form-control" type="number" min="0" step="0.01" />
+        <span asp-validation-for="TicketPrice" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label for="photo" class="form-label">Картинка</label>
+        <input id="photo" name="photo" class="form-control" type="file" accept="image/*" />
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-success">Создать</button>
+        <a asp-controller="Cities" asp-action="Details" asp-route-id="@Model.CityId" class="btn btn-outline-secondary">Отмена</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
