@@ -12,7 +12,7 @@ TouristGuide/
 ├── Controllers/
 │   ├── CitiesController.cs       # Index (список+поиск), Details (город)
 │   └── AttractionsController.cs  # Details (достопримечательность)
-├── Views/
+├── Views/ 
 │   ├── Cities/
 │   │   ├── Index.cshtml     # Главная страница со списком городов
 │   │   └── Details.cshtml   # Страница города + его достопримечательности
